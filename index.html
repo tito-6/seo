@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKOD - Digital Growth Command Center</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#050A12',
+                            surface: '#0B1120',
+                            panel: '#111827',
+                            border: '#243244',
+                            text: '#F8FAFC',
+                            textMuted: '#94A3B8',
+                        },
+                        light: {
+                            bg: '#F8FAFC',
+                            surface: '#FFFFFF',
+                            panel: '#EEF2F7',
+                            border: '#CBD5E1',
+                            text: '#0F172A',
+                            textMuted: '#475569',
+                        },
+                        accent: {
+                            blue: '#2563EB',
+                            blueLight: '#1D4ED8',
+                            cyan: '#06B6D4',
+                            cyanLight: '#0891B2',
+                            success: '#22C55E',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '0px',
+                        DEFAULT: '0px',
+                        'md': '0px',
+                        'lg': '0px',
+                        'xl': '0px',
+                        '2xl': '0px',
+                        '3xl': '0px',
+                        'full': '0px',
+                    },
+                    backgroundImage: {
+                        'grid-dark': 'linear-gradient(to right, #243244 1px, transparent 1px), linear-gradient(to bottom, #243244 1px, transparent 1px)',
+                        'grid-light': 'linear-gradient(to right, #CBD5E1 1px, transparent 1px), linear-gradient(to bottom, #CBD5E1 1px, transparent 1px)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Corner Markers and Grid */
+        .corner-marker-tl { position: relative; }
+        .corner-marker-tl::before { content: ''; position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 2px solid #06B6D4; border-left: 2px solid #06B6D4; z-index: 10;}
+
+        .corner-marker-br { position: relative; }
+        .corner-marker-br::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 2px solid #06B6D4; border-right: 2px solid #06B6D4; z-index: 10; }
+
+        .bg-grid {
+            background-size: 40px 40px;
+        }
+
+        /* Hover interactions */
+        .hover-card {
+            transition: all 0.2s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-2px);
+            border-color: #06B6D4;
+        }
+
+        .hover-btn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .hover-btn:hover {
+            box-shadow: 4px 4px 0px 0px rgba(6, 182, 212, 0.4);
+            transform: translate(-1px, -1px);
+        }
+
+        .pulse-status {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Mega menu visibility */
+        .group:hover .mega-menu {
+            display: block;
+        }
+
+        /* Typography overrides */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text font-body transition-colors duration-200">
+
+    <!-- Theme Toggle (Development Only) -->
+    <button id="theme-toggle" class="fixed bottom-4 right-4 z-50 bg-accent-blue text-white p-2 text-xs font-bold border border-dark-border shadow-lg">TOGGLE THEME</button>
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 w-full z-40 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-heading font-bold text-2xl tracking-tighter text-light-text dark:text-white uppercase">AKOD</span>
+                    <div class="w-2 h-2 bg-accent-cyan ml-1"></div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">Ana Sayfa</a>
+
+                    <!-- Mega Menu Trigger -->
+                    <div class="relative group">
+                        <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors flex items-center py-8 -my-8">
+                            Hizmetler
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+
+                        <!-- Mega Menu Panel -->
+                        <div class="mega-menu hidden absolute left-1/2 transform -translate-x-1/2 top-full w-screen max-w-5xl bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border shadow-2xl z-50 mt-0">
+                            <div class="grid grid-cols-3 gap-6 p-8">
+                                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 corner-marker-tl">
+                                    <h3 class="text-sm font-bold text-accent-cyan mb-4 uppercase tracking-wider">Web Tasarım & Yazılım</h3>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Custom Software Development</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Corporate Web Design</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Web Application Development</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">API & Integration Services</a></li>
+                                    </ul>
+                                </div>
+                                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 corner-marker-tl">
+                                    <h3 class="text-sm font-bold text-accent-cyan mb-4 uppercase tracking-wider">SEO & GEO</h3>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">SEO Danışmanlığı</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">GEO Danışmanlığı</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Technical SEO Audit</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Local Search Optimization</a></li>
+                                    </ul>
+                                </div>
+                                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 corner-marker-tl">
+                                    <h3 class="text-sm font-bold text-accent-cyan mb-4 uppercase tracking-wider">AI & Automation</h3>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">AI Workflow Automation</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Custom AI Solutions</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">CRM/ERP Automation</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Data Pipeline Engineering</a></li>
+                                    </ul>
+                                </div>
+                                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 corner-marker-tl">
+                                    <h3 class="text-sm font-bold text-accent-cyan mb-4 uppercase tracking-wider">Dijital Reklamcılık</h3>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Performance Marketing</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Google Ads Management</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Social Media Advertising</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Programmatic Ads</a></li>
+                                    </ul>
+                                </div>
+                                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 corner-marker-tl">
+                                    <h3 class="text-sm font-bold text-accent-cyan mb-4 uppercase tracking-wider">E-Ticaret & E-İhracat</h3>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">E-Ticaret Altyapıları</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">E-İhracat Danışmanlığı</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Marketplace Integration</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Conversion Rate Optimization</a></li>
+                                    </ul>
+                                </div>
+                                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 corner-marker-tl">
+                                    <h3 class="text-sm font-bold text-accent-cyan mb-4 uppercase tracking-wider">Analytics & Strategy</h3>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Custom Analytics Dashboards</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Data Visualization</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Digital Strategy Consulting</a></li>
+                                        <li><a href="#" class="text-sm text-light-textMuted dark:text-dark-textMuted hover:text-white transition-colors block">Market Research</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">Yazılım</a>
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">AI Automation</a>
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">SEO & GEO</a>
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">Dijital Pazarlama</a>
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">E-Ticaret</a>
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">Blog</a>
+                    <a href="#" class="text-sm font-medium text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors">İletişim</a>
+                </nav>
+
+                <!-- CTA -->
+                <div class="hidden md:flex">
+                    <a href="#" class="bg-accent-blue text-white px-6 py-2.5 text-sm font-bold border border-accent-blue hover-btn uppercase tracking-wide">
+                        Strateji Görüşmesi Al
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-light-text dark:text-white p-2 border border-light-border dark:border-dark-border">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-grid bg-grid-light dark:bg-grid-dark border-b border-light-border dark:border-dark-border">
+        <div class="absolute inset-0 bg-light-bg/80 dark:bg-dark-bg/80"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <!-- Hero Content -->
+                <div>
+                    <div class="inline-block border border-accent-cyan bg-accent-cyan/10 px-3 py-1 mb-6">
+                        <span class="text-xs font-bold text-accent-cyan uppercase tracking-widest">Digital Growth Command Center</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold tracking-tighter leading-tight mb-6 text-light-text dark:text-white">
+                        Software-powered<br>digital growth<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-blue to-accent-cyan">systems.</span>
+                    </h1>
+                    <p class="text-lg text-light-textMuted dark:text-dark-textMuted mb-8 max-w-xl font-medium border-l-2 border-accent-cyan pl-4">
+                        AKOD; yazılım geliştirme, AI otomasyon, SEO, GEO, dijital reklamcılık, CRM/ERP ve analytics sistemlerini tek büyüme altyapısında birleştirir.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="bg-accent-blue text-white px-8 py-4 font-bold border border-accent-blue hover-btn uppercase tracking-wide text-center">
+                            Ücretsiz Strateji Analizi Al
+                        </a>
+                        <a href="#" class="bg-transparent text-light-text dark:text-white px-8 py-4 font-bold border border-light-border dark:border-dark-border hover:bg-light-surface dark:hover:bg-dark-surface transition-colors uppercase tracking-wide text-center">
+                            Hizmetleri İncele
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Dashboard Panel) -->
+                <div class="relative w-full aspect-square md:aspect-[4/3] lg:aspect-square bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border shadow-2xl p-6 corner-marker-tl corner-marker-br">
+                    <!-- Dashboard Header -->
+                    <div class="flex justify-between items-center border-b border-light-border dark:border-dark-border pb-4 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-accent-success pulse-status"></div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-light-textMuted dark:text-dark-textMuted">System Active</span>
+                        </div>
+                        <span class="text-xs font-mono text-light-textMuted dark:text-dark-textMuted">SYS_ID: 8089</span>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="grid grid-cols-2 gap-4 h-[calc(100%-3rem)]">
+                        <!-- Module 1 -->
+                        <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-4 flex flex-col justify-between">
+                            <span class="text-[10px] uppercase text-accent-cyan font-bold tracking-wider">SEO/GEO Signal</span>
+                            <div class="mt-4 space-y-2">
+                                <div class="h-1 w-full bg-light-border dark:bg-dark-border"><div class="h-full bg-accent-blue w-3/4"></div></div>
+                                <div class="h-1 w-full bg-light-border dark:bg-dark-border"><div class="h-full bg-accent-blue w-1/2"></div></div>
+                                <div class="h-1 w-full bg-light-border dark:bg-dark-border"><div class="h-full bg-accent-cyan w-5/6"></div></div>
+                            </div>
+                        </div>
+                        <!-- Module 2 -->
+                        <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-4 flex flex-col justify-between">
+                            <span class="text-[10px] uppercase text-accent-cyan font-bold tracking-wider">CRM Lead Quality</span>
+                            <div class="grid grid-cols-4 gap-1 mt-4">
+                                <div class="h-8 bg-accent-blue opacity-100"></div>
+                                <div class="h-8 bg-accent-blue opacity-80"></div>
+                                <div class="h-8 bg-accent-blue opacity-60"></div>
+                                <div class="h-8 bg-accent-cyan opacity-100"></div>
+                            </div>
+                        </div>
+                        <!-- Module 3 -->
+                        <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-4 flex flex-col justify-between">
+                            <span class="text-[10px] uppercase text-accent-cyan font-bold tracking-wider">AI Automation Queue</span>
+                            <div class="mt-4 space-y-1">
+                                <div class="flex justify-between text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted border-b border-light-border dark:border-dark-border pb-1"><span class="truncate">TASK_01</span><span class="text-accent-success">RUN</span></div>
+                                <div class="flex justify-between text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted border-b border-light-border dark:border-dark-border pb-1"><span class="truncate">TASK_02</span><span class="text-accent-success">RUN</span></div>
+                                <div class="flex justify-between text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted"><span class="truncate">TASK_03</span><span>IDLE</span></div>
+                            </div>
+                        </div>
+                        <!-- Module 4 -->
+                        <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-4 flex flex-col justify-between">
+                            <span class="text-[10px] uppercase text-accent-cyan font-bold tracking-wider">Analytics Dashboard</span>
+                            <div class="mt-4 relative h-12">
+                                <svg viewBox="0 0 100 30" class="w-full h-full preserve-3d" preserveAspectRatio="none">
+                                    <polyline points="0,30 20,20 40,25 60,10 80,15 100,5" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Full Width Module -->
+                        <div class="col-span-2 border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-4 flex flex-col justify-between">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-[10px] uppercase text-accent-cyan font-bold tracking-wider">Conversion Pipeline</span>
+                                <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted">LIVE</span>
+                            </div>
+                            <div class="flex gap-1 h-2 w-full">
+                                <div class="bg-light-border dark:bg-dark-border flex-1"></div>
+                                <div class="bg-accent-blue flex-[2]"></div>
+                                <div class="bg-accent-cyan flex-1"></div>
+                                <div class="bg-accent-success flex-[0.5]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview Section -->
+    <section class="py-24 bg-light-bg dark:bg-dark-bg border-b border-light-border dark:border-dark-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <span class="text-sm font-bold text-accent-cyan uppercase tracking-widest block mb-2">Core Infrastructure</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-light-text dark:text-white">System Modules</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service Cards -->
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">01</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Software</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">Software Development</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">Custom web applications, scalable architectures, and robust APIs tailored for your growth.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">TECH: Next.js, Node.js, Python</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">02</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Automation</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">AI Automation</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">Intelligent workflows and custom AI models to scale operations without increasing headcount.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">TECH: LLMs, LangChain, Make</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">03</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Search</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">SEO & GEO</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">Technical search engine optimization and generative engine optimization for maximum visibility.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">METRIC: Traffic, AI Visibility</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">04</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Advertising</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">Digital Advertising</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">Data-driven performance marketing campaigns across search, social, and programmatic channels.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">METRIC: ROAS, CPA, LTV</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">05</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Design</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">Web Design</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">Conversion-focused, corporate UI/UX design engineered for performance and aesthetics.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">TECH: Figma, React, Tailwind</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">06</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Operations</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">CRM/ERP Automation</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">Seamless integration of customer relationship and resource planning systems.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">TECH: Hubspot, Salesforce, Custom</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">07</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Commerce</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">E-Commerce Systems</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">High-performance digital storefronts built to maximize conversion rates and average order value.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">METRIC: CVR, AOV, Cart Abandonment</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-6 hover-card relative flex flex-col h-full">
+                    <span class="absolute top-0 right-0 bg-light-panel dark:bg-dark-panel border-l border-b border-light-border dark:border-dark-border text-[10px] font-mono px-2 py-1 text-light-textMuted dark:text-dark-textMuted">08</span>
+                    <span class="text-xs font-bold text-accent-blue uppercase tracking-wider mb-4 block">Strategy</span>
+                    <h3 class="text-lg font-bold text-light-text dark:text-white mb-3">Digital Strategy</h3>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 flex-grow">Comprehensive roadmaps combining tech and marketing for sustainable digital growth.</p>
+                    <div class="border-t border-light-border dark:border-dark-border pt-4 mb-4">
+                        <span class="text-[10px] font-mono text-light-textMuted dark:text-dark-textMuted block">OUTPUT: Actionable Growth Plan</span>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-accent-cyan uppercase tracking-wider hover:text-white transition-colors flex items-center">
+                        Explore <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why AKOD Section -->
+    <section class="border-b border-light-border dark:border-dark-border flex flex-col lg:flex-row bg-light-bg dark:bg-dark-bg">
+        <div class="lg:w-1/2 p-12 lg:p-24 border-b lg:border-b-0 lg:border-r border-light-border dark:border-dark-border bg-light-panel dark:bg-dark-panel flex flex-col justify-center relative">
+            <div class="corner-marker-tl"></div>
+            <span class="text-sm font-bold text-accent-cyan uppercase tracking-widest block mb-4">Philosophy</span>
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-light-text dark:text-white leading-tight">
+                Ajans değil,<br>
+                büyüme sistemi<br>
+                kuruyoruz.
+            </h2>
+        </div>
+        <div class="lg:w-1/2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 h-full">
+                <div class="p-8 border-b sm:border-r border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex flex-col justify-center">
+                    <span class="text-accent-blue font-bold text-xl mb-2">01</span>
+                    <h4 class="font-bold text-light-text dark:text-white text-lg">Yazılım + pazarlama birlikte</h4>
+                </div>
+                <div class="p-8 border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex flex-col justify-center">
+                    <span class="text-accent-blue font-bold text-xl mb-2">02</span>
+                    <h4 class="font-bold text-light-text dark:text-white text-lg">SEO + GEO birlikte</h4>
+                </div>
+                <div class="p-8 border-b sm:border-r border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex flex-col justify-center">
+                    <span class="text-accent-blue font-bold text-xl mb-2">03</span>
+                    <h4 class="font-bold text-light-text dark:text-white text-lg">Reklam + CRM + lead kalitesi birlikte</h4>
+                </div>
+                <div class="p-8 border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex flex-col justify-center">
+                    <span class="text-accent-blue font-bold text-xl mb-2">04</span>
+                    <h4 class="font-bold text-light-text dark:text-white text-lg">Web sitesi + dönüşüm birlikte</h4>
+                </div>
+                <div class="p-8 border-b sm:border-b-0 sm:border-r border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex flex-col justify-center">
+                    <span class="text-accent-blue font-bold text-xl mb-2">05</span>
+                    <h4 class="font-bold text-light-text dark:text-white text-lg">AI otomasyon + operasyon birlikte</h4>
+                </div>
+                <div class="p-8 bg-light-surface dark:bg-dark-surface flex flex-col justify-center">
+                    <span class="text-accent-blue font-bold text-xl mb-2">06</span>
+                    <h4 class="font-bold text-light-text dark:text-white text-lg">Analytics + karar destek birlikte</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-light-bg dark:bg-dark-bg border-b border-light-border dark:border-dark-border overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-bold text-accent-cyan uppercase tracking-widest block mb-2">Deployment Framework</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-light-text dark:text-white">Execution Timeline</h2>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line -->
+                <div class="absolute top-1/2 left-0 w-full h-px bg-light-border dark:bg-dark-border hidden md:block -translate-y-1/2"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-6 gap-8 md:gap-0 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border flex items-center justify-center mb-4 transition-colors group-hover:border-accent-cyan">
+                            <span class="font-mono font-bold text-light-text dark:text-white">01</span>
+                        </div>
+                        <h4 class="font-bold text-light-text dark:text-white text-sm uppercase tracking-wide">Analyze</h4>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border flex items-center justify-center mb-4 transition-colors group-hover:border-accent-cyan">
+                            <span class="font-mono font-bold text-light-text dark:text-white">02</span>
+                        </div>
+                        <h4 class="font-bold text-light-text dark:text-white text-sm uppercase tracking-wide">Architect</h4>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border flex items-center justify-center mb-4 transition-colors group-hover:border-accent-cyan">
+                            <span class="font-mono font-bold text-light-text dark:text-white">03</span>
+                        </div>
+                        <h4 class="font-bold text-light-text dark:text-white text-sm uppercase tracking-wide">Build</h4>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border flex items-center justify-center mb-4 transition-colors group-hover:border-accent-cyan">
+                            <span class="font-mono font-bold text-light-text dark:text-white">04</span>
+                        </div>
+                        <h4 class="font-bold text-light-text dark:text-white text-sm uppercase tracking-wide">Launch</h4>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border flex items-center justify-center mb-4 transition-colors group-hover:border-accent-cyan">
+                            <span class="font-mono font-bold text-light-text dark:text-white">05</span>
+                        </div>
+                        <h4 class="font-bold text-light-text dark:text-white text-sm uppercase tracking-wide">Optimize</h4>
+                    </div>
+                    <!-- Step 6 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 bg-accent-blue border border-accent-blue flex items-center justify-center mb-4 shadow-[4px_4px_0px_0px_rgba(6,182,212,0.4)]">
+                            <span class="font-mono font-bold text-white">06</span>
+                        </div>
+                        <h4 class="font-bold text-light-text dark:text-white text-sm uppercase tracking-wide text-accent-cyan">Scale</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Services Section -->
+    <section class="py-24 bg-light-bg dark:bg-dark-bg border-b border-light-border dark:border-dark-border">
+         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <span class="text-sm font-bold text-accent-cyan uppercase tracking-widest block mb-2">Specialized Expertise</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-light-text dark:text-white">Featured Services</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Deep Card 1 -->
+                <div class="bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border p-8 hover-card corner-marker-tl">
+                    <h3 class="text-xl font-bold text-light-text dark:text-white mb-4">SEO Danışmanlığı</h3>
+                    <p class="text-light-textMuted dark:text-dark-textMuted mb-6 text-sm">Data-driven technical SEO, content strategy, and authority building to dominate search engine result pages.</p>
+                    <a href="#" class="inline-block border border-light-border dark:border-dark-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-light-text dark:text-white hover:bg-light-surface dark:hover:bg-dark-surface transition-colors">Learn More</a>
+                </div>
+                <!-- Deep Card 2 -->
+                <div class="bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border p-8 hover-card corner-marker-tl">
+                    <h3 class="text-xl font-bold text-light-text dark:text-white mb-4">GEO Danışmanlığı</h3>
+                    <p class="text-light-textMuted dark:text-dark-textMuted mb-6 text-sm">Generative Engine Optimization to ensure your brand is accurately represented and cited by AI models.</p>
+                    <a href="#" class="inline-block border border-light-border dark:border-dark-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-light-text dark:text-white hover:bg-light-surface dark:hover:bg-dark-surface transition-colors">Learn More</a>
+                </div>
+                <!-- Deep Card 3 -->
+                <div class="bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border p-8 hover-card corner-marker-tl">
+                    <h3 class="text-xl font-bold text-light-text dark:text-white mb-4">AI Automation</h3>
+                    <p class="text-light-textMuted dark:text-dark-textMuted mb-6 text-sm">Custom AI agents, RAG implementations, and workflow automations to 10x your operational efficiency.</p>
+                    <a href="#" class="inline-block border border-light-border dark:border-dark-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-light-text dark:text-white hover:bg-light-surface dark:hover:bg-dark-surface transition-colors">Learn More</a>
+                </div>
+                <!-- Deep Card 4 -->
+                <div class="bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border p-8 hover-card corner-marker-tl">
+                    <h3 class="text-xl font-bold text-light-text dark:text-white mb-4">Custom Software</h3>
+                    <p class="text-light-textMuted dark:text-dark-textMuted mb-6 text-sm">Bespoke web applications, SaaS platforms, and enterprise software built with modern tech stacks.</p>
+                    <a href="#" class="inline-block border border-light-border dark:border-dark-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-light-text dark:text-white hover:bg-light-surface dark:hover:bg-dark-surface transition-colors">Learn More</a>
+                </div>
+                <!-- Deep Card 5 -->
+                <div class="bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border p-8 hover-card corner-marker-tl">
+                    <h3 class="text-xl font-bold text-light-text dark:text-white mb-4">Dijital Reklam Danışmanlığı</h3>
+                    <p class="text-light-textMuted dark:text-dark-textMuted mb-6 text-sm">High-ROI performance marketing across Google Ads, Meta, LinkedIn, and programmatic networks.</p>
+                    <a href="#" class="inline-block border border-light-border dark:border-dark-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-light-text dark:text-white hover:bg-light-surface dark:hover:bg-dark-surface transition-colors">Learn More</a>
+                </div>
+                <!-- Deep Card 6 -->
+                <div class="bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border p-8 hover-card corner-marker-tl">
+                    <h3 class="text-xl font-bold text-light-text dark:text-white mb-4">E-Ticaret Danışmanlığı</h3>
+                    <p class="text-light-textMuted dark:text-dark-textMuted mb-6 text-sm">End-to-end e-commerce strategy, platform optimization, and international expansion (e-ihracat).</p>
+                    <a href="#" class="inline-block border border-light-border dark:border-dark-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-light-text dark:text-white hover:bg-light-surface dark:hover:bg-dark-surface transition-colors">Learn More</a>
+                </div>
+            </div>
+         </div>
+    </section>
+
+    <!-- Analytics / Dashboard Section -->
+    <section class="py-24 bg-grid bg-grid-light dark:bg-grid-dark border-b border-light-border dark:border-dark-border relative">
+        <div class="absolute inset-0 bg-light-bg/90 dark:bg-dark-bg/90"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-16 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-light-text dark:text-white">Data turns into decisions.</h2>
+            </div>
+
+            <div class="bg-light-panel dark:bg-dark-panel border border-light-border dark:border-dark-border p-2 md:p-8 shadow-2xl corner-marker-tl corner-marker-br">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+
+                    <!-- Lead Source Quality -->
+                    <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6">
+                        <h4 class="text-xs font-bold text-accent-cyan uppercase tracking-widest mb-4">Lead Source Quality</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between"><span class="text-sm text-light-textMuted dark:text-dark-textMuted">Organic Search</span><div class="w-1/2 h-2 bg-accent-blue"></div></div>
+                            <div class="flex items-center justify-between"><span class="text-sm text-light-textMuted dark:text-dark-textMuted">Direct</span><div class="w-1/3 h-2 bg-accent-cyan"></div></div>
+                            <div class="flex items-center justify-between"><span class="text-sm text-light-textMuted dark:text-dark-textMuted">Referral</span><div class="w-1/4 h-2 bg-light-border dark:bg-dark-border"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Performance -->
+                    <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6">
+                        <h4 class="text-xs font-bold text-accent-cyan uppercase tracking-widest mb-4">Campaign Performance</h4>
+                        <div class="h-24 flex items-end space-x-2">
+                            <div class="w-1/5 bg-light-border dark:bg-dark-border h-1/4"></div>
+                            <div class="w-1/5 bg-accent-cyan h-2/4"></div>
+                            <div class="w-1/5 bg-accent-blue h-3/4"></div>
+                            <div class="w-1/5 bg-light-border dark:bg-dark-border h-2/4"></div>
+                            <div class="w-1/5 bg-accent-success h-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Search Visibility -->
+                    <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6">
+                        <h4 class="text-xs font-bold text-accent-cyan uppercase tracking-widest mb-4">Search Visibility</h4>
+                        <div class="relative h-24 flex items-center justify-center">
+                             <div class="w-20 h-20 rounded-full border-4 border-light-border dark:border-dark-border border-t-accent-blue border-r-accent-blue transform rotate-45"></div>
+                             <span class="absolute text-sm font-mono text-light-text dark:text-white">IDX</span>
+                        </div>
+                    </div>
+
+                    <!-- CRM Pipeline -->
+                    <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6">
+                        <h4 class="text-xs font-bold text-accent-cyan uppercase tracking-widest mb-4">CRM Pipeline</h4>
+                        <div class="space-y-2">
+                            <div class="w-full bg-accent-blue h-6 flex items-center px-2 text-[10px] text-white font-bold">MQL</div>
+                            <div class="w-4/5 mx-auto bg-accent-cyan h-6 flex items-center px-2 text-[10px] text-white font-bold">SQL</div>
+                            <div class="w-3/5 mx-auto bg-accent-success h-6 flex items-center px-2 text-[10px] text-white font-bold">WON</div>
+                        </div>
+                    </div>
+
+                    <!-- Automation Status -->
+                    <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6">
+                        <h4 class="text-xs font-bold text-accent-cyan uppercase tracking-widest mb-4">Automation Status</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="border border-light-border dark:border-dark-border p-2 flex justify-between"><span class="text-light-textMuted dark:text-dark-textMuted">Sync</span><span class="text-accent-success">OK</span></div>
+                            <div class="border border-light-border dark:border-dark-border p-2 flex justify-between"><span class="text-light-textMuted dark:text-dark-textMuted">Data</span><span class="text-accent-success">OK</span></div>
+                            <div class="border border-light-border dark:border-dark-border p-2 flex justify-between"><span class="text-light-textMuted dark:text-dark-textMuted">Jobs</span><span class="text-accent-blue">RUN</span></div>
+                            <div class="border border-light-border dark:border-dark-border p-2 flex justify-between"><span class="text-light-textMuted dark:text-dark-textMuted">API</span><span class="text-accent-success">OK</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Growth Roadmap -->
+                    <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6">
+                        <h4 class="text-xs font-bold text-accent-cyan uppercase tracking-widest mb-4">Growth Roadmap</h4>
+                        <div class="relative pl-4 border-l border-light-border dark:border-dark-border space-y-4">
+                            <div class="relative"><div class="absolute -left-[21px] top-1 w-2 h-2 bg-accent-success"></div><span class="text-xs text-light-text dark:text-white">Phase 1 Complete</span></div>
+                            <div class="relative"><div class="absolute -left-[21px] top-1 w-2 h-2 bg-accent-blue pulse-status"></div><span class="text-xs text-light-text dark:text-white font-bold">Phase 2 Active</span></div>
+                            <div class="relative"><div class="absolute -left-[21px] top-1 w-2 h-2 bg-light-border dark:bg-dark-border"></div><span class="text-xs text-light-textMuted dark:text-dark-textMuted">Phase 3 Planned</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-accent-blue relative overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff1a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff1a_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-6">Dijital büyüme sisteminizi birlikte tasarlayalım.</h2>
+            <p class="text-lg text-white/80 mb-10 max-w-2xl mx-auto">
+                Web siteniz, SEO/GEO görünürlüğünüz, reklamlarınız, CRM akışınız ve AI otomasyon fırsatlarınız için AKOD ekibiyle strateji görüşmesi planlayın.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="bg-white text-accent-blue px-8 py-4 font-bold border border-white hover:bg-light-surface transition-colors uppercase tracking-wide">
+                    Strateji Görüşmesi Al
+                </a>
+                <a href="#" class="bg-transparent text-white px-8 py-4 font-bold border border-white hover:bg-white/10 transition-colors uppercase tracking-wide">
+                    Ücretsiz SEO/GEO Analizi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+
+                <!-- Brand Col -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <span class="font-heading font-bold text-2xl tracking-tighter text-light-text dark:text-white uppercase">AKOD</span>
+                        <div class="w-2 h-2 bg-accent-cyan ml-1"></div>
+                    </div>
+                    <p class="text-sm text-light-textMuted dark:text-dark-textMuted mb-6 max-w-sm">
+                        Technology-driven digital growth company based in Istanbul. Engineering your digital success through software, AI, and strategic marketing.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 border border-light-border dark:border-dark-border flex items-center justify-center text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan transition-colors">in</a>
+                        <a href="#" class="w-8 h-8 border border-light-border dark:border-dark-border flex items-center justify-center text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan transition-colors">tw</a>
+                        <a href="#" class="w-8 h-8 border border-light-border dark:border-dark-border flex items-center justify-center text-light-textMuted dark:text-dark-textMuted hover:text-accent-cyan transition-colors">ig</a>
+                    </div>
+                </div>
+
+                <!-- Services Col -->
+                <div>
+                    <h4 class="text-xs font-bold text-light-text dark:text-white uppercase tracking-wider mb-4">Hizmetler</h4>
+                    <ul class="space-y-2 text-sm text-light-textMuted dark:text-dark-textMuted">
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">Yazılım Geliştirme</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">AI Otomasyon</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">SEO & GEO</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">Dijital Pazarlama</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">E-Ticaret</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Col -->
+                <div>
+                    <h4 class="text-xs font-bold text-light-text dark:text-white uppercase tracking-wider mb-4">Şirket</h4>
+                    <ul class="space-y-2 text-sm text-light-textMuted dark:text-dark-textMuted">
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">Hakkımızda</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">Vakalar</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">Kariyer</a></li>
+                        <li><a href="#" class="hover:text-accent-cyan transition-colors">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Col -->
+                <div>
+                    <h4 class="text-xs font-bold text-light-text dark:text-white uppercase tracking-wider mb-4">İletişim</h4>
+                    <ul class="space-y-2 text-sm text-light-textMuted dark:text-dark-textMuted">
+                        <li>Istanbul, Turkey</li>
+                        <li>hello@akod.com</li>
+                        <li>+90 (XXX) XXX XX XX</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-light-border dark:border-dark-border pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-light-textMuted dark:text-dark-textMuted">
+                <p>&copy; 2024 AKOD. Tüm hakları saklıdır.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="hover:text-white transition-colors">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple Theme Toggle Script for Demonstration -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+            } else {
+                html.classList.add('dark');
+            }
+        });
+    </script>
+</body>
+</html>
